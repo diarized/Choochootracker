@@ -162,7 +162,9 @@ all: build
 .PHONY: build
 build: $(TEST_EXECUTABLE) $(CLAP_PRESET_FIXTURE) $(STRETCH_LIFETIME_EXECUTABLE) $(if $(filter Windows_NT,$(OS)),,$(BEADS_LIFETIME_EXECUTABLE))
 
-$(call object_for,tests/test_clap_project_io.cpp): CFLAGS += -DCLAP_TEST_PLUGIN_PATH='"$(CLAP_PRESET_FIXTURE)"'
+# Pattern + override: also covers the sanitizer object dirs and the CFLAGS that
+# `fast` passes on the command line.
+%/tests/test_clap_project_io.o: override CFLAGS += -DCLAP_TEST_PLUGIN_PATH='"$(CLAP_PRESET_FIXTURE)"'
 
 $(CLAP_PRESET_FIXTURE): tests/fixtures/clap_preset_plugin.cpp
 	@mkdir -p $(BUILD_DIR)
@@ -228,7 +230,7 @@ clean:
 SANITIZER_OBJECT_DIR = $(BUILD_DIR)/obj-$(1)
 define sanitizer_target
 .PHONY: $(2)
-$(2): $(BUILD_DIR)/$(2)$(if $(filter Windows_NT,$(OS)),.exe,)
+$(2): $(BUILD_DIR)/$(2)$(if $(filter Windows_NT,$(OS)),.exe,) $(CLAP_PRESET_FIXTURE)
 	@$(BUILD_DIR)/$(2)$(if $(filter Windows_NT,$(OS)),.exe,)
 
 $(BUILD_DIR)/$(2)$(if $(filter Windows_NT,$(OS)),.exe,): $$(foreach source,$$(ALL_SOURCES),$$(call object_for_san,$$(source),$(1)))
