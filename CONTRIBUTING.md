@@ -71,13 +71,13 @@ Effects have 8 parameters, fixed. Don't add new lane FXs for your effect, reuse 
 
 ## Getting started
 
-Clone with submodules (Ableton Link and Asio are pulled in as git submodules
-rather than vendored):
+Clone with submodules (Ableton Link, Asio and the CLAP headers are pulled in as
+git submodules rather than vendored; the tests do not compile without CLAP):
 
 ```sh
 git clone --recurse-submodules https://github.com/<you>/ChooChooTracker.git
 # or, for an existing checkout:
-git submodule update --init chipnomad_lib/external/ableton_link chipnomad_lib/external/asio
+git submodule update --init
 ```
 
 ### Ableton Link
