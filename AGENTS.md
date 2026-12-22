@@ -58,9 +58,9 @@
 - If web reports `clang++.exe: permission denied`, repair the execution
   permission/security block on `.tmp/emsdk/upstream/bin/clang++.exe`; do not
   install another Emscripten SDK.
-- `web-deploy` updates the checked-in `web/dist/` bundle. Regenerate and
-  commit it after WebAssembly source changes; Vercel serves that bundle
-  directly and does not build Emscripten itself.
+- `web-deploy` updates the checked-in `web/dist/` bundle. Do not regenerate or
+  commit it for routine changes: `.github/workflows/web.yml` rebuilds and
+  commits it after relevant pushes to `main`.
 - `docs/build-notes.md` is the canonical human-readable build reference; keep
   commands here synchronized with it.
 
