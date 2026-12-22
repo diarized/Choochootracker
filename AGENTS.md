@@ -14,6 +14,9 @@
   required DLLs, and all runtime assets/dependencies, like the PortMaster
   package.
 - PortMaster: use the existing WSL2 ARM64 toolchain: `make -j4 PortMaster`.
+- PortMaster and NextUI without a local toolchain, from the repository root:
+  `docker build -t cct-portmaster - < tracker/Dockerfile.portmaster`, then
+  `docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/workspace" cct-portmaster`.
 - For a PortMaster release, run `make -j4 -f Makefile.portmaster PortMaster-deploy`.
   It writes `releases/choochootracker.zip`; validate it with
   `unzip -t releases/choochootracker.zip`. Final releases still require a

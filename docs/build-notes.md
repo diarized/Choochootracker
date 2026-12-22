@@ -428,6 +428,23 @@ uploading it:
 & 'C:\Program Files\7-Zip\7z.exe' t releases\choochootracker.zip
 ```
 
+### Docker build
+
+`tracker/Dockerfile.portmaster` builds the PortMaster and NextUI packages on any
+Docker host, without a local ARM64 toolchain. From the repository root:
+
+```sh
+docker build -t cct-portmaster - < tracker/Dockerfile.portmaster
+docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/workspace" cct-portmaster
+```
+
+It uses current Debian clang with a Debian 10 (glibc 2.28) sysroot, and fails if
+the binary needs a glibc newer than 2.29. The sysroot is old on purpose: a
+binary does not start on firmware whose glibc is older than the one it was
+linked against. Current GCC cannot use this sysroot, because its own runtime
+libraries need a newer glibc. Delete `tracker/build/portmaster` when switching
+between this and the GCC toolchain.
+
 ### PortMaster Library submission and weekly updates
 
 Both the release ZIP and Library submission carry the bundled assets in
