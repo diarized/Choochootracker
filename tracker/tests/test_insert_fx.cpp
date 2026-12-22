@@ -72,7 +72,8 @@ TEST_CASE("Insert FX draws independent track and master dynamics meters") {
   const auto* previousScreen = currentScreen;
   const bool previousMaster = screenInsertFXIsMaster();
   const bool previousMonitorActive = monitorDisplayActive();
-  const int previousTrack = *pSongTrack;
+  // Null until screensInitAll() has run once, e.g. when this file runs alone.
+  const int previousTrack = pSongTrack ? *pSongTrack : 0;
   chipnomadState = chipnomadCreate();
   screensInitAll();
   *pSongTrack = 0;
