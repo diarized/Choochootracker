@@ -41,9 +41,6 @@ INLINE double degreeToRadiant(double degrees);
 /** Returns the Euclidean distance between points at coordinates (x1,y1), (x2,y2). */
 INLINE double euclideanDistance(double x1, double y1, double x2, double y2);
 
-/** Calculates the exponential function with base 10. */
-INLINE double exp10(double x);
-
 /** Calculates the exponential function with base 2. */
 INLINE double exp2(double x);
 
@@ -226,11 +223,6 @@ INLINE void deleteAndNullifyPointer(void *pointer)
 INLINE double euclideanDistance(double x1, double y1, double x2, double y2)
 {
   return sqrt( (x2-x1)*(x2-x1) + (y2-y1)*(y2-y1) );
-}
-
-INLINE double exp10(double x)
-{
-  return exp(LN10*x);
 }
 
 INLINE double exp2(double x)
