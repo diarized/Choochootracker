@@ -6,7 +6,7 @@ Status: research only. Do not add Link code from this note.
 
 This document maps Ableton Link onto ChooChooTracker's clock, threads, licenses, and platforms. It is not a promise to ship Link.
 
-Related agent docs: `docs/agents/CORE_ARCHITECTURE.md`, `docs/agents/AUDIO.md`, `docs/agents/HANDHELD_LINUX.md`, `docs/agents/PORTMASTER.md`.
+Related docs: `docs/ARCHITECTURE.md`, `docs/realtime-architecture.md`, `docs/build-notes.md`.
 
 Upstream: https://github.com/Ableton/link and https://ableton.github.io/link/
 
@@ -112,7 +112,7 @@ If enabled later: remote start is a quantized Play; remote stop is the existing 
 
 ## Threading and latency
 
-Realtime rules still apply (`docs/realtime-architecture.md`, `docs/agents/AUDIO.md`):
+Realtime rules still apply (`docs/realtime-architecture.md`):
 
 - No malloc, files, or locks in the callback
 - No network sockets from `chipnomadRender`
@@ -122,7 +122,7 @@ Realtime rules still apply (`docs/realtime-architecture.md`, `docs/agents/AUDIO.
 
 SDL callback time is "now", not "this buffer hits the DAC". Add device output latency, then filter. On PortMaster the true DAC latency is not measured. Guessing wrong by tens of ms fails `AUDIOENGINE-1` even if tempo is correct.
 
-Default native buffer ~102 ms vs 3 ms spec: latency compensation can still align **speaker** hits if the reported latency is right. It cannot make UI play cursors or table scopes feel tight. Handheld CFW scheduling is why the buffer is large (`docs/agents/HANDHELD_LINUX.md`). Do not lower the default for Link.
+Default native buffer ~102 ms vs 3 ms spec: latency compensation can still align **speaker** hits if the reported latency is right. It cannot make UI play cursors or table scopes feel tight. Handheld CFW scheduling is why the buffer is large. Do not lower the default for Link.
 
 Web buffer is 1024 frames (~21 ms). Still no multicast.
 
