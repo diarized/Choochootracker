@@ -51,6 +51,8 @@ TEST_CASE_FIXTURE(SampleEncodingFixture, "sample empty save load") {
   CHECK(p2.instruments[0].chip.aySample.sampleData == nullptr);
 
   // Cleanup
+  projectFree(&p);
+  projectFree(&p2);
   std::remove(testFile);
 }
 
@@ -95,6 +97,8 @@ TEST_CASE_FIXTURE(SampleEncodingFixture, "sample small save load") {
   }
 
   // Cleanup
+  projectFree(&p);
+  projectFree(&p2);
   std::remove(testFile);
 }
 
@@ -147,6 +151,8 @@ TEST_CASE_FIXTURE(SampleEncodingFixture, "sample large save load") {
   }
 
   // Cleanup
+  projectFree(&p);
+  projectFree(&p2);
   std::remove(testFile);
 }
 
@@ -191,6 +197,8 @@ TEST_CASE_FIXTURE(SampleEncodingFixture, "sample max size save load") {
   }
 
   // Cleanup
+  projectFree(&p);
+  projectFree(&p2);
   std::remove(testFile);
 }
 

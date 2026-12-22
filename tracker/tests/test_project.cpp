@@ -495,6 +495,8 @@ TEST_CASE("projects embed loaded samples in a ZIP container") {
   CHECK(result.data[0] == -1000);
   CHECK(result.data[3] == 4000);
   CHECK(std::strcmp(result.path, "samples/original.wav") == 0);
+  projectFree(&saved);
+  projectFree(&loaded);
 }
 
 TEST_CASE("archives preserve BYOWTBL frame layout") {
@@ -519,6 +521,8 @@ TEST_CASE("archives preserve BYOWTBL frame layout") {
   const InstrumentBYOWTBL& result = loaded.instruments[0].chip.byowtbl;
   CHECK(result.frameSize[0] == 4);
   CHECK(result.tableFrames[0] == 2);
+  projectFree(&saved);
+  projectFree(&loaded);
 }
 
 TEST_CASE("new projects initialize the validated period pitch table") {
