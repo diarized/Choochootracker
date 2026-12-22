@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
+#include <algorithm>
 #include <array>
 
 namespace {
@@ -50,8 +51,10 @@ static void sampleStorePath(const char* path, InstrumentSample* sample) {
       storedPath = path + length + 1;
     }
   }
-  strncpy(sample->path, storedPath, sizeof(sample->path) - 1);
-  sample->path[sizeof(sample->path) - 1] = 0;
+  // Loaders pass sample->path itself, so the ranges can overlap.
+  const size_t length = std::min(strlen(storedPath), sizeof(sample->path) - 1);
+  memmove(sample->path, storedPath, length);
+  memset(sample->path + length, 0, sizeof(sample->path) - length);
 }
 
 static float envelopeTime(uint8_t value) {
